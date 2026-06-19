@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>View Users</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+min-height:100vh;
+padding:40px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.title{
+font-size:32px;
+margin-bottom:25px;
+text-align:center;
+color:#38bdf8;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+overflow:hidden;
+border-radius:12px;
+}
+
+th{
+background:#2563eb;
+padding:15px;
+}
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+tr:hover{
+background:rgba(255,255,255,0.05);
+}
+
+.home-btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 20px;
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+border-radius:12px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.home-btn:hover{
+transform:scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">👤 Registered Users</div>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Password</th>
+</tr>
+
+{% for user in users %}
+
+<tr>
+
+<td>{{ user.user_id }}</td>
+
+<td>{{ user.name }}</td>
+
+<td>{{ user.email }}</td>
+
+<td>{{ user.password }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a href="{{ url_for('admin_dashboard') }}"
+   class="home-btn">
+
+⬅ Back Dashboard
+
+</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Us</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+/* HOME BUTTON */
+.home-btn{
+position:absolute;
+top:20px;
+left:20px;
+padding:10px 15px;
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.container{
+    width:400px;
+    background: rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+.card{
+    background: rgba(255,255,255,0.1);
+    padding:15px;
+    margin:15px 0;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background: rgba(56,189,248,0.2);
+}
+
+.name{
+    font-size:18px;
+    font-weight:bold;
+    color:#facc15;
+}
+
+.email{
+    font-size:14px;
+    color:#e2e8f0;
+    margin-top:5px;
+}
+
+.footer{
+    margin-top:20px;
+    font-size:13px;
+    color:#94a3b8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Contact Admin</h1>
+
+    <!-- Admin 1 -->
+    <div class="card">
+        <div class="name">Apoorva</div>
+        <div class="email">📧 apoorvasaliyan8@gmail.com</div>
+    </div>
+
+    <!-- Admin 2 -->
+    <div class="card">
+        <div class="name">Theertha</div>
+        <div class="email">📧 theerthakulal@gmail.com</div>
+    </div>
+
+    <div class="footer">
+        For any queries, feel free to contact the admins above.
+    </div>
+
+</div>
+<!-- HOME BUTTON -->
+<a href="/" class="home-btn">🏠 Home</a>
+
+</body>
+</html>

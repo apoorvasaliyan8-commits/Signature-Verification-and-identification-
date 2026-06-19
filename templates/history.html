@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Signature History</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+min-height:100vh;
+padding:40px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.title{
+text-align:center;
+font-size:34px;
+margin-bottom:35px;
+color:#38bdf8;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.06);
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+border:2px solid #38bdf8;
+}
+
+.result{
+font-size:20px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.genuine{
+color:#22c55e;
+}
+
+.forged{
+color:#ef4444;
+}
+
+.home-btn{
+display:inline-block;
+margin-top:30px;
+padding:12px 20px;
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+border-radius:12px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+
+.home-btn:hover{
+transform:scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+📜 Signature History
+</div>
+
+<div class="grid">
+
+{% for row in data %}
+
+<div class="card">
+
+<img src="/{{ row[0] }}">
+
+{% if row[1] == 'Genuine' %}
+
+<div class="result genuine">
+✅ Genuine Signature
+</div>
+
+{% else %}
+
+<div class="result forged">
+❌ Forged Signature
+</div>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<a href="/dashboard_users" class="home-btn">
+⬅ Back Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

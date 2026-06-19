@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Signature</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#1f4037,#99f2c8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:400px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2{
+    color:#1f4037;
+    margin-bottom:20px;
+}
+
+p{
+    text-align:left;
+    font-weight:bold;
+    color:#1f4037;
+}
+
+input[type="file"]{
+    width:100%;
+    padding:10px;
+    border:2px dashed #1f4037;
+    border-radius:10px;
+    margin-bottom:20px;
+    cursor:pointer;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#1f4037;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#14532d;
+}
+
+.success{
+    color:green;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.error{
+    color:red;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+a{
+    display:block;
+    margin-top:20px;
+    color:#1f4037;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Upload Signatures</h2>
+
+    <form action="{{ url_for('admin_upload') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <p>Genuine Signatures</p>
+
+        <input type="file"
+               name="genuine"
+               multiple
+               required>
+
+        <p>Forged Signatures</p>
+
+        <input type="file"
+               name="forged"
+               multiple
+               required>
+
+        <button type="submit">
+            Upload
+        </button>
+
+    </form>
+
+    {% if success %}
+        <p class="success">{{ success }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <a href="{{ url_for('admin_dashboard') }}">
+        ⬅ Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

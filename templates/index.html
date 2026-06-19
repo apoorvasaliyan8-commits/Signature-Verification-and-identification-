@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signature Verification System</title>
+
+<style>
+
+/* Reset */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+/* Theme variables */
+:root{
+--bg1:#0f2027;
+--bg2:#203a43;
+--bg3:#2c5364;
+--bg4:#00c6ff;
+--text:white;
+--nav:rgba(255,255,255,0.08);
+--border:rgba(255,255,255,0.4);
+}
+
+.light{
+--bg1:#e3f2fd;
+--bg2:#bbdefb;
+--bg3:#90caf9;
+--bg4:#ffffff;
+--text:#000;
+--nav:rgba(0,0,0,0.08);
+--border:#333;
+}
+
+/* Background */
+body{
+height:100vh;
+background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+background-size: 400% 400%;
+animation: gradientMove 12s ease infinite;
+overflow:hidden;
+color:var(--text);
+}
+
+/* Floating circles */
+body::after{
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+background:rgba(255,255,255,0.1);
+border-radius:50%;
+top:20%;
+left:10%;
+animation: float 6s ease-in-out infinite;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:200px;
+height:200px;
+background:rgba(255,255,255,0.08);
+border-radius:50%;
+bottom:10%;
+right:10%;
+animation: float 8s ease-in-out infinite;
+}
+
+/* Navbar */
+.navbar{
+position:relative;
+width:100%;
+height:70px;
+display:flex;
+justify-content:flex-end;
+align-items:center;
+padding-right:40px;
+background: var(--nav);
+backdrop-filter: blur(10px);
+box-shadow:0 4px 20px rgba(0,0,0,0.4);
+animation: slideDown 0.7s ease;
+}
+
+/* Logo */
+.logo{
+position:absolute;
+left:25px;
+font-size:18px;
+font-weight:bold;
+color:var(--text);
+}
+
+/* Nav links */
+.navbar a{
+text-decoration:none;
+color:var(--text);
+font-size:16px;
+margin-left:20px;
+padding:8px 16px;
+border-radius:8px;
+border:1px solid var(--border);
+transition:0.3s;
+}
+
+.navbar a:hover{
+background:var(--text);
+color:var(--bg1);
+transform: scale(1.05);
+}
+
+/* Toggle button */
+.toggle{
+margin-left:20px;
+cursor:pointer;
+font-size:18px;
+padding:8px;
+border-radius:50%;
+border:1px solid var(--border);
+transition:0.3s;
+}
+
+.toggle:hover{
+transform: scale(1.1);
+}
+
+/* Center text */
+.center-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+color:var(--text);
+animation: fadeIn 1.5s ease;
+}
+
+.center-text h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.center-text p{
+font-size:18px;
+opacity:0.85;
+}
+
+/* Animations */
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+@keyframes slideDown{
+from{transform:translateY(-60px); opacity:0;}
+to{transform:translateY(0); opacity:1;}
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translate(-50%,-40%);}
+to{opacity:1; transform:translate(-50%,-50%);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+
+<div class="logo">🔐 Signature Verification And Identification System</div>
+
+<a href="/admin_login">Admin</a>
+<a href="/user_login">User</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+
+<div class="toggle" onclick="toggleTheme()">🌙</div>
+
+</div>
+
+<!-- Center text -->
+<div class="center-text">
+<h1>Signature Verification And Identification System</h1>
+<p>Secure • Fast • Intelligent Authentication</p>
+</div>
+
+<script>
+
+/* Toggle function */
+function toggleTheme(){
+document.body.classList.toggle("light");
+
+let btn = document.querySelector(".toggle");
+btn.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
+}
+
+</script>
+
+</body>
+</html>

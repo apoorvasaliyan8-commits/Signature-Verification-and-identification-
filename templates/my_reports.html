@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Reports</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    text-align:center;
+}
+
+h2{
+    margin-top:20px;
+    color:#38bdf8;
+}
+
+table{
+    margin:auto;
+    margin-top:40px;
+    width:75%;
+    border-collapse:collapse;
+    background: rgba(255,255,255,0.05);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th{
+    background:#2563eb;
+    padding:15px;
+    color:white;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+img{
+    width:100px;
+    border-radius:8px;
+    border:2px solid #38bdf8;
+}
+
+/* RESULT COLORS */
+.genuine{
+    color:#22c55e;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.forged{
+    color:#ef4444;
+    font-weight:bold;
+    font-size:16px;
+}
+
+/* BACK BUTTON */
+.back{
+    display:inline-block;
+    margin-top:30px;
+    padding:10px 18px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.back:hover{
+    background:#1d4ed8;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>📄 My Signature Reports</h2>
+
+<table>
+
+    <tr>
+        <th>Signature</th>
+        <th>Result</th>
+    </tr>
+
+    {% for r in reports %}
+
+    <tr>
+
+        <!-- IMAGE -->
+        <td>
+            <img src="{{ url_for('static', filename='uploads/' + r[0].split('/')[-1]) }}">
+        </td>
+
+        <!-- RESULT -->
+        <td>
+            {% if r[1] == 'Genuine' %}
+                <span class="genuine">✔ {{ r[1] }}</span>
+            {% else %}
+                <span class="forged">✖ {{ r[1] }}</span>
+            {% endif %}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<a href="{{ url_for('user_dashboard') }}" class="back">
+⬅ Back to Dashboard
+</a>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Register</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+.box{
+width:350px;
+padding:30px;
+border-radius:12px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:none;
+border-radius:8px;
+background:rgba(255,255,255,0.1);
+color:white;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#00c6ff;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#0072ff;
+}
+
+a{
+display:block;
+margin-top:15px;
+text-align:center;
+color:#ccc;
+text-decoration:none;
+}
+
+a:hover{
+color:white;
+}
+
+/* 🔹 Flash Message */
+.error{
+color:#ff6b6b;
+margin-bottom:10px;
+text-align:center;
+}
+
+.success{
+color:#4cd137;
+margin-bottom:10px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>📝 User Registration</h2>
+
+<!-- ✅ Flash message (only one, no duplicate) -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+      <div class="{{ messages[0][0] }}">
+          {{ messages[0][1] }}
+      </div>
+  {% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<input type="hidden" name="user_id">
+
+<!-- ✅ NAME (same browser-style validation like others) -->
+<input type="text" name="name" placeholder="Full Name"
+pattern="[A-Za-z ]+"
+title="Name must contain only letters"
+required>
+
+<!-- ✅ EMAIL -->
+<input type="email" name="email" placeholder="Email"
+pattern=".+@gmail\.com"
+title="Email must be @gmail.com"
+required>
+
+<!-- ✅ PASSWORD -->
+<input type="password" name="password" placeholder="Password"
+minlength="8"
+title="Minimum 8 characters"
+required>
+
+<button type="submit">Register</button>
+
+</form>
+
+<a href="/user_login">Already have account? Login</a>
+
+</div>
+
+</body>
+</html>

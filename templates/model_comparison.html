@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Model Comparison</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:40px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+text-align:center;
+}
+
+h1{
+color:#38bdf8;
+margin-bottom:30px;
+}
+
+.cards{
+display:flex;
+justify-content:space-around;
+margin-bottom:40px;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:15px;
+width:200px;
+}
+
+.acc{
+font-size:30px;
+color:#00ffcc;
+font-weight:bold;
+}
+
+.chart-box{
+background:rgba(255,255,255,0.08);
+padding:30px;
+border-radius:15px;
+}
+
+.back{
+display:inline-block;
+margin-top:25px;
+padding:10px 20px;
+background:#38bdf8;
+color:black;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+}
+
+.back:hover{
+background:#0ea5e9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 AI Model Accuracy Comparison</h1>
+
+<!-- CARDS -->
+<div class="cards">
+
+<div class="card">
+<h2>SVM</h2>
+<div class="acc">{{ data['SVM'] * 100 }}%</div>
+</div>
+
+<div class="card">
+<h2>KNN</h2>
+<div class="acc">{{ data['KNN'] * 100 }}%</div>
+</div>
+
+<div class="card">
+<h2>Random Forest</h2>
+<div class="acc">{{ data['Random Forest'] * 100 }}%</div>
+</div>
+
+</div>
+
+<!-- CHART -->
+<div class="chart-box">
+<canvas id="chart"></canvas>
+</div>
+
+<a href="/admin_dashboard" class="back">
+⬅ Back Dashboard
+</a>
+
+</div>
+
+<script>
+const data = JSON.parse('{{ data | tojson | safe }}');
+
+const svm = data.SVM;
+const knn = data.KNN;
+const rf = data["Random Forest"];
+
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['SVM', 'KNN', 'Random Forest'],
+        datasets: [{
+            label: 'Accuracy',
+            data: [svm, knn, rf],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 1
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

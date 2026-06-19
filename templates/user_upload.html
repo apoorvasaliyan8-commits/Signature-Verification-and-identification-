@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Signature</title>
+
+<style>
+
+/* Reset */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top,#000428,#004e92);
+color:white;
+}
+
+/* Upload box */
+.box{
+width:420px;
+padding:40px;
+border-radius:20px;
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(15px);
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+text-align:center;
+animation: fadeIn 0.8s ease;
+}
+
+h2{
+margin-bottom:20px;
+font-size:26px;
+animation: glow 2s infinite alternate;
+}
+
+input[type="file"]{
+width:100%;
+padding:15px;
+margin:15px 0;
+border:2px dashed rgba(255,255,255,0.5);
+border-radius:12px;
+background: rgba(255,255,255,0.05);
+color:white;
+cursor:pointer;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background: linear-gradient(135deg,#00c6ff,#0072ff);
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform: scale(1.05);
+box-shadow:0 0 15px rgba(0,198,255,0.5);
+}
+
+/* RESULT BOX */
+.alert{
+margin-top:15px;
+padding:10px;
+border-radius:10px;
+font-weight:bold;
+}
+
+.success{
+border:2px solid #22c55e;
+color:#22c55e;
+background:rgba(34,197,94,0.1);
+}
+
+.danger{
+border:2px solid #ef4444;
+color:#ef4444;
+background:rgba(239,68,68,0.1);
+}
+
+/* TABLE */
+table{
+width:100%;
+margin-top:15px;
+border-collapse: collapse;
+background: rgba(255,255,255,0.05);
+}
+
+th, td{
+border:1px solid rgba(255,255,255,0.2);
+padding:10px;
+}
+
+th{
+background: rgba(0,0,0,0.3);
+color:#00ffcc;
+}
+
+/* IMAGE */
+img{
+margin-top:10px;
+border-radius:10px;
+width:150px;
+}
+
+/* BACK */
+.back{
+display:inline-block;
+margin-top:20px;
+color:white;
+text-decoration:none;
+font-size:14px;
+opacity:0.8;
+}
+
+.back:hover{
+opacity:1;
+text-decoration:underline;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(-20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes glow{
+from{text-shadow:0 0 5px #fff;}
+to{text-shadow:0 0 15px #00c6ff;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>📤 Upload Signature</h2>
+
+<form method="POST" action="{{ url_for('user_upload') }}" enctype="multipart/form-data">
+
+<input type="file" name="signature" required>
+
+<button type="submit">Upload & Verify</button>
+
+</form>
+
+<!-- RESULT -->
+{% if result %}
+
+<div class="alert {% if result == 'Genuine' %}success{% else %}danger{% endif %}">
+🔍 Final Result: {{ result }}
+</div>
+
+{% if image_path %}
+<img src="{{ image_path }}">
+{% endif %}
+
+<!-- MODEL COMPARISON TABLE -->
+<h3>📊 Model Comparison</h3>
+
+<table>
+<tr>
+<th>Model</th>
+<th>Result</th>
+</tr>
+
+<tr>
+<td>SVM</td>
+<td>{{ svm }}</td>
+</tr>
+
+<tr>
+<td>KNN</td>
+<td>{{ knn }}</td>
+</tr>
+
+<tr>
+<td>Random Forest</td>
+<td>{{ rf }}</td>
+</tr>
+
+</table>
+
+{% endif %}
+
+<a href="{{ url_for('user_dashboard') }}" class="back">
+⬅ Back to Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

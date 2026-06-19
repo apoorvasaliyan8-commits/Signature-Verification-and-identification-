@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:#e2e8f0;
+min-height:100vh;
+}
+
+/* NAVBAR */
+.navbar{
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+.logout{
+padding:10px 18px;
+border-radius:10px;
+background:#ef4444;
+color:white;
+text-decoration:none;
+}
+
+/* CONTAINER */
+.container{
+max-width:1200px;
+margin:40px auto;
+padding:20px;
+}
+
+/* TITLE */
+.title{
+font-size:30px;
+font-weight:700;
+margin-bottom:8px;
+}
+
+.welcome{
+color:#94a3b8;
+margin-bottom:25px;
+}
+
+/* STATS */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.stat-card{
+background:rgba(255,255,255,0.06);
+padding:25px;
+border-radius:18px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.3s;
+}
+
+.stat-card:hover{
+transform:translateY(-6px);
+background:rgba(255,255,255,0.1);
+}
+
+.stat-number{
+font-size:36px;
+font-weight:bold;
+color:#00ffcc;
+}
+
+.stat-title{
+margin-top:8px;
+font-size:16px;
+color:#cbd5e1;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:16px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+background:rgba(255,255,255,0.1);
+}
+
+.card a{
+text-decoration:none;
+color:white;
+display:block;
+}
+
+.icon{
+font-size:30px;
+margin-bottom:10px;
+}
+
+/* HOME */
+.home-btn{
+position:fixed;
+bottom:20px;
+left:20px;
+padding:12px 18px;
+background:#2563eb;
+color:white;
+border-radius:10px;
+text-decoration:none;
+}
+
+/* CHART SECTION */
+.chart-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.chart-container{
+background:rgba(255,255,255,0.06);
+padding:20px;
+border-radius:15px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.chart-title{
+text-align:center;
+margin-bottom:20px;
+font-size:20px;
+font-weight:600;
+color:#38bdf8;
+}
+
+#pieChart{
+max-width:250px;
+max-height:250px;
+margin:auto;
+}
+
+#barChart{
+height:300px !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🔐 AI Signature Verification</div>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+<div class="title">Admin Dashboard</div>
+<div class="welcome">Welcome Admin 👋</div>
+
+<!-- STATS -->
+<div class="stats">
+
+    <div class="stat-card">
+        <div class="stat-number">{{ total_users }}</div>
+        <div class="stat-title">Total Users</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ total_signatures }}</div>
+        <div class="stat-title">Total Signatures</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ genuine_count }}</div>
+        <div class="stat-title">Genuine</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ forged_count }}</div>
+        <div class="stat-title">Forged</div>
+    </div>
+
+</div>
+
+<!-- CHARTS -->
+<div class="chart-grid">
+
+    <!-- PIE CHART -->
+    <div class="chart-container">
+        <div class="chart-title">Signature Results</div>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- MODEL COMPARISON -->
+    <div class="chart-container">
+        <div class="chart-title">Model Comparison</div>
+        <canvas id="barChart"></canvas>
+    </div>
+
+</div>
+
+<!-- ACTION CARDS -->
+<div class="grid">
+
+    <div class="card">
+        <a href="{{ url_for('dashboard_users') }}">
+            <div class="icon">👤</div>
+            <h3>View Users</h3>
+        </a>
+    </div>
+
+    <div class="card">
+        <a href="{{ url_for('dashboard_signatures') }}">
+            <div class="icon">✍️</div>
+            <h3>View Signatures</h3>
+        </a>
+    </div>
+
+    <div class="card">
+        <a href="{{ url_for('admin_upload') }}">
+            <div class="icon">⬆️</div>
+            <h3>Upload Dataset</h3>
+        </a>
+    </div>
+
+</div>
+
+</div>
+
+<a href="/" class="home-btn">🏠 Home</a>
+
+<!-- PIE CHART -->
+<script>
+
+const pieCtx = document.getElementById('pieChart');
+
+new Chart(pieCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Genuine', 'Forged'],
+        datasets: [{
+            data: [
+                Number("{{ genuine_count or 0 }}"),
+                Number("{{ forged_count or 0 }}")
+            ],
+            backgroundColor: ['#22c55e', '#ef4444']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '70%'
+    }
+});
+
+</script>
+
+<!-- BAR CHART -->
+<script>
+
+const barCtx = document.getElementById('barChart');
+
+new Chart(barCtx, {
+    type: 'bar',
+    data: {
+        labels: ['CNN', 'SVM', 'KNN', 'Random Forest'],
+        datasets: [{
+            label: 'Accuracy %',
+            data: [98, 92, 89, 94],
+            backgroundColor: [
+                '#3b82f6',
+                '#22c55e',
+                '#f59e0b',
+                '#ef4444'
+            ],
+            borderRadius: 10
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: {
+                    color: 'white'
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    color: 'white'
+                },
+                grid: {
+                    color: 'rgba(255,255,255,0.1)'
+                }
+            },
+            x: {
+                ticks: {
+                    color: 'white'
+                },
+                grid: {
+                    color: 'rgba(255,255,255,0.05)'
+                }
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

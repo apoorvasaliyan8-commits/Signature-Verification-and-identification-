@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Give Feedback</title>
+
+<style>
+.msg{
+margin-top:15px;
+padding:10px;
+border-radius:8px;
+background: rgba(0,255,153,0.15);
+color:#00ff99;
+font-weight:bold;
+text-align:center;
+animation: fadeIn 0.5s ease;
+}
+
+/* Reset */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top,#000428,#004e92);
+color:white;
+}
+
+/* Box */
+.box{
+width:400px;
+padding:40px;
+border-radius:20px;
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(15px);
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+text-align:center;
+animation: fadeIn 0.8s ease;
+position:relative;
+}
+
+/* Title */
+h2{
+margin-bottom:20px;
+font-size:26px;
+}
+
+/* Textarea */
+textarea{
+width:100%;
+height:120px;
+padding:15px;
+border-radius:12px;
+border:none;
+outline:none;
+resize:none;
+background: rgba(255,255,255,0.1);
+color:white;
+font-size:14px;
+margin-bottom:15px;
+}
+
+/* Button */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background: linear-gradient(135deg,#00c6ff,#0072ff);
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform: scale(1.05);
+box-shadow:0 0 15px rgba(0,198,255,0.5);
+}
+
+/* BACK */
+.back{
+display:inline-block;
+margin-top:20px;
+color:white;
+text-decoration:none;
+opacity:0.8;
+}
+
+.back:hover{
+opacity:1;
+text-decoration:underline;
+}
+
+/* Animations */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(-20px);}
+to{opacity:1; transform:translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>💬 Give Feedback</h2>
+
+<!-- 🔥 FLASH MESSAGE ADDED HERE -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="msg">
+      {% for msg in messages %}
+        <p>{{ msg }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<form method="POST" action="{{ url_for('give_feedback') }}">
+    <textarea name="feedback" placeholder="Write your feedback here..." required></textarea>
+    <button type="submit">Submit</button>
+</form>
+
+<a href="{{ url_for('user_dashboard') }}" style="color:white; text-decoration:none;">
+⬅ Back to Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f172a,#1e293b,#020617);
+color:white;
+}
+
+.home-btn{
+position:absolute;
+top:20px;
+left:20px;
+padding:10px 15px;
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.home-btn:hover{
+transform:scale(1.05);
+}
+
+.box{
+width:350px;
+padding:35px;
+border-radius:16px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(14px);
+border:1px solid rgba(255,255,255,0.08);
+box-shadow:0 8px 25px rgba(0,0,0,0.4);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-weight:600;
+}
+
+.input-group{
+position:relative;
+margin-bottom:22px;
+}
+
+.input-group input{
+width:100%;
+padding:14px 12px;
+border:none;
+outline:none;
+border-radius:10px;
+background:rgba(255,255,255,0.08);
+color:white;
+font-size:14px;
+}
+
+.input-group label{
+position:absolute;
+top:50%;
+left:12px;
+transform:translateY(-50%);
+color:#94a3b8;
+font-size:13px;
+pointer-events:none;
+transition:0.3s ease;
+}
+
+/* Floating Label Effect */
+.input-group input:focus + label,
+.input-group input:valid + label{
+top:-8px;
+left:10px;
+font-size:11px;
+background:#0f172a;
+padding:0 5px;
+border-radius:5px;
+color:#38bdf8;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#3b82f6,#6366f1);
+color:white;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+opacity:0.95;
+}
+
+.error{
+background:#ef4444;
+padding:10px;
+border-radius:8px;
+font-size:13px;
+margin-bottom:15px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="{{ url_for('home') }}" class="home-btn">🏠 Home</a>
+
+<div class="box">
+
+<h2>🔐 Admin Login</h2>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="error">
+      {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<div class="input-group">
+<input type="text" name="username" required>
+<label>Username</label>
+</div>
+
+<div class="input-group">
+<input type="password" name="password" required>
+<label>Password</label>
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

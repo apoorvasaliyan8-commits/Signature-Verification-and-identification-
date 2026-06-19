@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Feedback</title>
+
+<style>
+
+/* Reset */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+min-height:100vh;
+background: radial-gradient(circle at top,#0f2027,#203a43,#2c5364);
+display:flex;
+flex-direction:column;
+align-items:center;
+color:white;
+padding:30px;
+}
+
+/* Title */
+h2{
+margin-bottom:20px;
+font-size:28px;
+animation: fadeDown 0.8s ease;
+}
+
+/* Table */
+table{
+width:85%;
+border-collapse:collapse;
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(15px);
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+animation: fadeUp 1s ease;
+}
+
+/* Header */
+th{
+background: rgba(0,0,0,0.4);
+padding:15px;
+color:#fff;
+font-size:16px;
+}
+
+/* Cells */
+td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+/* Hover effect */
+tr:hover td{
+background: rgba(255,255,255,0.1);
+transform: scale(1.01);
+}
+
+/* Alternate row */
+tr:nth-child(even){
+background: rgba(255,255,255,0.05);
+}
+
+/* Back button */
+a{
+display:inline-block;
+margin-top:25px;
+padding:10px 20px;
+border-radius:10px;
+text-decoration:none;
+color:white;
+background: linear-gradient(135deg,#ff4b2b,#ff416c);
+transition:0.3s;
+font-weight:bold;
+}
+
+a:hover{
+transform: scale(1.1);
+box-shadow:0 0 15px rgba(255,65,108,0.4);
+}
+
+/* Animations */
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+from{opacity:0; transform:translateY(-20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>💬 User Feedback</h2>
+
+<table>
+
+<tr>
+    <th>Fb_ID</th>
+    <th>User_ID</th>
+    <th>Message</th>
+</tr>
+
+{% for f in feedbacks %}
+<tr>
+    <td>{{ f[0] }}</td>
+    <td>{{ f[1] }}</td>
+    <td>{{ f[2] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/admin_dashboard">⬅ Back to Dashboard</a>
+
+</body>
+</html>

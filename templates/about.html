@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+min-height:100vh;
+background: linear-gradient(135deg,#0f172a,#1e293b,#020617);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+/* HOME BUTTON */
+.home-btn{
+position:absolute;
+top:20px;
+left:20px;
+padding:10px 15px;
+background: linear-gradient(135deg,#00c6ff,#0072ff);
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.home-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 10px rgba(0,198,255,0.5);
+}
+
+/* MAIN CARD */
+.card{
+max-width:800px;
+padding:40px;
+border-radius:18px;
+background: rgba(255,255,255,0.06);
+backdrop-filter: blur(15px);
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+animation: fadeIn 0.8s ease;
+}
+
+/* TITLE */
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#38bdf8;
+}
+
+/* TEXT */
+p{
+font-size:15px;
+line-height:1.8;
+color:#e2e8f0;
+margin-bottom:15px;
+text-align:justify;
+}
+
+/* HIGHLIGHT BOX */
+.highlight{
+margin-top:20px;
+padding:15px;
+border-left:4px solid #38bdf8;
+background: rgba(56,189,248,0.1);
+border-radius:8px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HOME BUTTON -->
+<a href="{{ url_for('home') }}" class="home-btn">🏠 Home</a>
+
+<div class="card">
+
+<h1>About Signature Verification System</h1>
+
+<p>
+This project is an AI-based <b>Signature Verification System</b> developed using Flask, Machine Learning, MySQL and OpenCV.
+It helps to detect whether a signature is <b>Genuine or Forged</b>.
+</p>
+
+<p>
+Users can upload their signature images and the system processes them using a trained ML model.
+The result is stored in the database and displayed in a clean report format.
+</p>
+
+<p>
+Admins can manage users, view uploaded signatures, and check verification reports in real time.
+</p>
+
+<div class="highlight">
+✔ Machine Learning Based Classification<br>
+✔ Secure User Authentication<br>
+✔ Real-time Signature Verification<br>
+✔ MySQL Database Integration<br>
+</div>
+
+</div>
+
+</body>
+</html>

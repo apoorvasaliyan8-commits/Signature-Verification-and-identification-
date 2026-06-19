@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signature Report</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Inter',sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#0f172a,#1e293b);
+            color:white;
+            min-height:100vh;
+            padding:30px;
+        }
+
+        .container{
+            width:95%;
+            max-width:1100px;
+            margin:auto;
+            background: rgba(255,255,255,0.05);
+            padding:20px;
+            border-radius:15px;
+            backdrop-filter: blur(10px);
+            box-shadow:0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#38bdf8;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            border-radius:10px;
+            overflow:hidden;
+        }
+
+        th, td{
+            padding:15px;
+            text-align:center;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+        }
+
+        tr{
+            background: rgba(255,255,255,0.05);
+            transition:0.3s;
+        }
+
+        tr:hover{
+            background: rgba(255,255,255,0.1);
+        }
+
+        img{
+            width:90px;
+            height:90px;
+            object-fit:cover;
+            border-radius:8px;
+            border:2px solid #38bdf8;
+        }
+
+        .no-data{
+            text-align:center;
+            padding:20px;
+            color:#f87171;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 15px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .btn:hover{
+            background:#1d4ed8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📄 Signature Data</h2>
+
+    <table>
+
+        <tr>
+            <th>Signature</th>
+            <th>User ID</th>
+            <th>Label</th>
+            <th>Uploaded By</th>
+        </tr>
+
+        {% if signatures %}
+            {% for s in signatures %}
+            <tr>
+                <td>
+                    <img src="/{{ s.file_path }}">
+                </td>
+
+                <td>{{ s.user_id }}</td>
+
+                <td>
+                    {% if s.label == 'genuine' %}
+                        ✅ Genuine
+                    {% else %}
+                        ❌ Forged
+                    {% endif %}
+                </td>
+
+                <td>{{ s.uploaded_by }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="4" class="no-data">No signature data found</td>
+            </tr>
+        {% endif %}
+
+    </table>
+
+    <div style="text-align:center;">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">
+            ⬅ Back Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
